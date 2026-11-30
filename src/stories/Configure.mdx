@@ -2,7 +2,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 import Github from "./assets/github.svg";
 import Codepen from "./assets/codepen.svg";
-import "../components/silkWaves";
+import "../components/lightShafts";
 
 export const RightArrow = () => (
     <svg
@@ -57,14 +57,31 @@ export const Feature = ({ index, title, icon, children }) => (
 
 <div className="sb-container">
     <div className="sb-hero">
-        <bb-silk-waves
-            silk-color="#3a0e8c"
-            swell="0.28"
-            sheen="0.75"
-            reach="0.8"
-            speed="0.8"
-            bg-colors="#05010f, #140630"
-        ></bb-silk-waves>
+        <bb-light-shafts
+            shaft-colors="#ff7a1a, #ff3d7f"
+            bg-colors="#000, #2a0c14, #000"
+            bg-angle="90"
+            trail-opacity="1"
+        ></bb-light-shafts>
+        <svg width="0" height="0" style={{ position: "absolute" }}>
+            <filter id="glass-distortion">
+                <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.025"
+                    numOctaves="2"
+                    seed="92"
+                    result="noise"
+                />
+                <feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
+                <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="blurred"
+                    scale="65"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                />
+            </filter>
+        </svg>
         <div className="sb-hero-text">
             <h1>Beautiful Backgrounds</h1>
             <div className="sb-hero-lead">
@@ -289,17 +306,46 @@ export const Feature = ({ index, title, icon, children }) => (
     overflow: hidden;
     border-radius: 15px;
     margin-bottom: 32px;
+    padding: 48px 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
-  .sb-hero bb-silk-waves {
+  .sb-hero bb-light-shafts {
     position: absolute;
     inset: 0;
   }
 
+  /* Liquid glass card: inner highlight, then a blurred, distorted backdrop. */
   .sb-hero-text {
     position: relative;
-    padding: 64px 32px;
+    isolation: isolate;
+    max-width: 620px;
+    padding: 32px;
+    border-radius: 28px;
+    box-shadow: 0 0 21px -8px rgba(255, 255, 255, 0.3);
     color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  .sb-hero-text::before,
+  .sb-hero-text::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .sb-hero-text::before {
+    box-shadow: inset 0 0 12px -2px rgba(255, 255, 255, 0.7);
+  }
+
+  .sb-hero-text::after {
+    z-index: -1;
+    backdrop-filter: blur(6px);
+    filter: url(#glass-distortion);
   }
 
   .sb-hero-text h1 {
@@ -310,7 +356,6 @@ export const Feature = ({ index, title, icon, children }) => (
 
   .sb-hero-text p, .sb-hero-lead {
     color: #fff !important;
-    max-width: 560px;
     margin-bottom: 0;
   }
 
