@@ -116,8 +116,8 @@ Each background fills its element, redraws at the new size when the window resiz
 
 ## Backgrounds
 
-| Background                                                                                                                | Element               | Looks like                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------ |
+| Background                                                                                       | Element               | Looks like                                                                           |
+| ------------------------------------------------------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------ |
 | [Ambient Ribbon](https://bb.niekes.com/?path=/story/backgrounds-ambient-ribbon--signature-flow)  | `<bb-ambient-ribbon>` | Flowing ribbons of light with control over waves and rotation                        |
 | [Contour Flow](https://bb.niekes.com/?path=/story/backgrounds-contour-flow--topographic-moss)    | `<bb-contour-flow>`   | Topographic contour lines, drawn by particles flowing downhill and colored by height |
 | [Digital Glitch](https://bb.niekes.com/?path=/story/backgrounds-digital-glitch--classic-glitch)  | `<bb-digital-glitch>` | Matrix-style grid of flickering characters and lucide icons                          |
