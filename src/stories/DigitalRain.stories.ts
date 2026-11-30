@@ -10,6 +10,7 @@ const meta: Meta = {
             <bb-digital-rain
                 speed=${args.speed}
                 characters=${args.characters}
+                icons=${args.icons}
                 randomness=${args.randomness}
                 font-size=${args.fontSize}
                 font-color-hue-start=${args.fontColorHueStart}
@@ -50,12 +51,14 @@ const meta: Meta = {
         fontColors: { control: "text" },
         bgColors: { control: "text" },
         bgAngle: { control: { type: "range", min: 0, max: 360, step: 1 } },
+        icons: { control: "text" },
     },
     args: {
         bgColors: "#000, #000",
         bgAngle: 0,
         characters:
             'ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ13579ｦｲｸｺｿﾁﾄﾉﾌﾔﾖﾙﾚﾛﾝZ:."¦=*+-<>|ﾘçδ╘',
+        icons: "",
         randomness: 0.975,
         fontSize: 24,
         fontColorHueStart: 100,
@@ -89,6 +92,16 @@ export const ClassicMatrixRain: Story = {
         fontSize: 20,
         randomness: 0.95,
         trailOpacity: 0.08,
+    },
+};
+
+export const IconRain: Story = {
+    args: {
+        icons: "cloud-rain, droplet, zap",
+        characters: "01",
+        fontColorHueStart: 190,
+        fontColorHueEnd: 220,
+        bgColors: "#020617, #0b1a3a",
     },
 };
 

@@ -372,6 +372,29 @@ describe("bb-digital-rain", () => {
         frame(el);
         expect(el.symbols).toHaveLength(5);
     });
+
+    it("rains lucide icons when requested", async () => {
+        const el = await mount<BbDigitalRain>("bb-digital-rain", {
+            "font-size": "30",
+            icons: "star",
+            characters: "",
+        });
+        await new Promise((resolve) => setTimeout(resolve, 200));
+        const stroke = vi.spyOn(el.ctx, "stroke");
+        frame(el);
+
+        expect(stroke).toHaveBeenCalled();
+    });
+
+    it("rains a 0 when it has no characters and no icons", async () => {
+        const el = await mount<BbDigitalRain>("bb-digital-rain", {
+            characters: "",
+        });
+        const fillText = vi.spyOn(el.ctx, "fillText");
+        frame(el);
+
+        expect(fillText.mock.calls.map(([text]) => text)).toContain("0");
+    });
 });
 
 describe("bb-digital-glitch", () => {

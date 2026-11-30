@@ -23,6 +23,7 @@ export class BbDigitalRain extends TextBackground {
     public symbols: Symbol[] = [];
 
     protected initialize(): void {
+        super.initialize();
         this.symbols = [];
         this.createSymbols();
 
@@ -54,17 +55,15 @@ export class BbDigitalRain extends TextBackground {
         this.updateSymbols();
         this.fadeTrail();
 
-        this.ctx.textAlign = "center";
-        this.ctx.font = `${this.fontSize}px monospace`;
-
         const speed = this.speed * 3;
         this.symbols.forEach((symbol) => {
-            symbol.draw(
-                this.ctx,
-                this.randomCharacter(),
-                this.symbolColor(),
+            const { x, y } = symbol.position(this.fontSize, speed);
+            this.drawGlyph(
+                this.randomGlyph(),
+                x,
+                y,
                 this.fontSize,
-                speed,
+                this.randomFontColor(),
             );
             symbol.update(
                 this.height,
@@ -74,16 +73,6 @@ export class BbDigitalRain extends TextBackground {
                 speed,
             );
         });
-    }
-
-    private randomCharacter(): string {
-        return this.characters.charAt(
-            Math.floor(Math.random() * this.characters.length),
-        );
-    }
-
-    private symbolColor(): string {
-        return this.randomFontColor();
     }
 
     protected createSymbol(index: number): Symbol {

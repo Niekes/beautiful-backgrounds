@@ -19,6 +19,10 @@ A named set of attribute values for one **Background**, shown with live
 controls in the Storybook.
 _Avoid_: preset, variant, theme
 
+**Glyph**:
+One character or icon that Digital Rain or Digital Glitch draws.
+_Avoid_: symbol, char, sign
+
 **Trail**:
 The fading of earlier frames, so moving things leave a streak. A trail
 opacity of 0 means nothing ever fades. A clean trail fades all the way out;
