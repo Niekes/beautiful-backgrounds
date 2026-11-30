@@ -28,19 +28,12 @@ export default class Symbol {
         }
     }
 
-    draw(
-        ctx: CanvasRenderingContext2D,
-        text: string,
-        color: string,
-        fontSize: number,
-        speed: number,
-    ): void {
+    /** The middle of the cell this column's head is drawn in now. */
+    position(fontSize: number, speed: number): { x: number; y: number } {
         const spacingFactor = speed / BASE_SPEED;
-        ctx.fillStyle = color;
-        ctx.fillText(
-            text,
-            this.x * fontSize,
-            this.y * fontSize * spacingFactor,
-        );
+        return {
+            x: this.x * fontSize,
+            y: this.y * fontSize * spacingFactor - fontSize / 2,
+        };
     }
 }
