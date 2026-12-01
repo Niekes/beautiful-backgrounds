@@ -20,6 +20,12 @@ import {
 import { frame, mount, nextFrame, unmountAll } from "./mount";
 
 /** Whether anything but the background was drawn into the canvas. */
+function hasIconGlyph(el: object): boolean {
+    return (el as { glyphPool: { kind: string }[] }).glyphPool.some(
+        (glyph) => glyph.kind === "icon",
+    );
+}
+
 function drewSomething(el: { ctx: CanvasRenderingContext2D }): boolean {
     const { width, height } = el.ctx.canvas;
     const data = el.ctx.getImageData(0, 0, width, height).data;
@@ -380,13 +386,9 @@ describe("bb-digital-rain", () => {
             characters: "",
         });
         // lucide loads via a dynamic import; wait for it instead of sleeping.
-        await vi.waitFor(() =>
-            expect(
-                (
-                    el as unknown as { glyphPool: { kind: string }[] }
-                ).glyphPool.some((glyph) => glyph.kind === "icon"),
-            ).toBe(true),
-        );
+        await vi.waitFor(() => expect(hasIconGlyph(el)).toBe(true), {
+            timeout: 5000,
+        });
         const stroke = vi.spyOn(el.ctx, "stroke");
         frame(el);
 
@@ -439,19 +441,11 @@ describe("bb-digital-glitch", () => {
             characters: "",
         });
         // lucide loads via a dynamic import; wait for it instead of sleeping.
-        await vi.waitFor(() =>
-            expect(
-                (
-                    el as unknown as { glyphPool: { kind: string }[] }
-                ).glyphPool.some((glyph) => glyph.kind === "icon"),
-            ).toBe(true),
-        );
+        await vi.waitFor(() => expect(hasIconGlyph(el)).toBe(true), {
+            timeout: 5000,
+        });
         frame(el);
-        expect(
-            (el as unknown as { glyphPool: { kind: string }[] }).glyphPool.some(
-                (glyph) => glyph.kind === "icon",
-            ),
-        ).toBe(true);
+        expect(hasIconGlyph(el)).toBe(true);
 
         el.icons = "star, ,does-not-exist";
         el.characters = "AB";
@@ -461,11 +455,7 @@ describe("bb-digital-glitch", () => {
         el.fontSize = 20;
         await el.updateComplete;
         frame(el);
-        expect(
-            (el as unknown as { glyphPool: { kind: string }[] }).glyphPool.some(
-                (glyph) => glyph.kind === "icon",
-            ),
-        ).toBe(true);
+        expect(hasIconGlyph(el)).toBe(true);
         const seen = styles(el, () => frame(el));
         expect(drewSomething(el)).toBe(true);
         expect([...seen].length).toBeGreaterThan(0);
