@@ -53,8 +53,9 @@ export const Feature = ({ index, title, icon, children }) => (
     </div>
 );
 
-export const Hero = ({ variant }) => (
-    // shortcut: three tint variants shown for comparison; keep one and inline it once picked.
+<Meta title="Beautiful Backgrounds" />
+
+<div className="sb-container">
     <div className="sb-hero">
         <bb-light-shafts
             shaft-colors="#ff7a1a, #ff3d7f"
@@ -62,7 +63,26 @@ export const Hero = ({ variant }) => (
             bg-angle="90"
             trail-opacity="1"
         ></bb-light-shafts>
-        <div className={`sb-hero-text sb-hero-text--${variant}`}>
+        <svg width="0" height="0" style={{ position: "absolute" }}>
+            <filter id="glass-distortion">
+                <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.025"
+                    numOctaves="2"
+                    seed="92"
+                    result="noise"
+                />
+                <feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
+                <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="blurred"
+                    scale="65"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                />
+            </filter>
+        </svg>
+        <div className="sb-hero-text">
             <h1>Beautiful Backgrounds</h1>
             <div className="sb-hero-lead">
                 Animated canvas backgrounds for the web. Each background is a
@@ -71,33 +91,6 @@ export const Hero = ({ variant }) => (
             </div>
         </div>
     </div>
-);
-
-<Meta title="Beautiful Backgrounds" />
-
-<div className="sb-container">
-    <svg width="0" height="0" style={{ position: "absolute" }}>
-        <filter id="glass-distortion">
-            <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.025"
-                numOctaves="2"
-                seed="92"
-                result="noise"
-            />
-            <feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
-            <feDisplacementMap
-                in="SourceGraphic"
-                in2="blurred"
-                scale="65"
-                xChannelSelector="R"
-                yChannelSelector="G"
-            />
-        </filter>
-    </svg>
-    <Hero variant="subtle" />
-    <Hero variant="frosted" />
-    <Hero variant="smoked" />
     <div className="sb-section-title">
         Pick a background from the sidebar and try its Examples with live
         controls. New backgrounds and Examples are added over time.
@@ -331,6 +324,7 @@ export const Hero = ({ variant }) => (
     max-width: 620px;
     padding: 32px;
     border-radius: 28px;
+    overflow: hidden;
     box-shadow: 0 0 21px -8px rgba(255, 255, 255, 0.3);
     color: #fff;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
@@ -351,22 +345,9 @@ export const Hero = ({ variant }) => (
 
   .sb-hero-text::after {
     z-index: -1;
-    backdrop-filter: blur(6px);
-    filter: url(#glass-distortion);
-  }
-
-  .sb-hero-text--subtle::after {
-    background: rgba(128, 128, 128, 0.15);
-  }
-
-  .sb-hero-text--frosted::after {
-    background: rgba(100, 100, 110, 0.3);
-    backdrop-filter: blur(8px) saturate(0.6);
-  }
-
-  .sb-hero-text--smoked::after {
     background: rgba(40, 40, 45, 0.45);
     backdrop-filter: blur(10px) grayscale(0.5);
+    filter: url(#glass-distortion);
   }
 
   .sb-hero-text h1 {

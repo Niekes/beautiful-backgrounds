@@ -379,7 +379,14 @@ describe("bb-digital-rain", () => {
             icons: "star",
             characters: "",
         });
-        await new Promise((resolve) => setTimeout(resolve, 200));
+        // lucide loads via a dynamic import; wait for it instead of sleeping.
+        await vi.waitFor(() =>
+            expect(
+                (
+                    el as unknown as { glyphPool: { kind: string }[] }
+                ).glyphPool.some((glyph) => glyph.kind === "icon"),
+            ).toBe(true),
+        );
         const stroke = vi.spyOn(el.ctx, "stroke");
         frame(el);
 
@@ -431,7 +438,14 @@ describe("bb-digital-glitch", () => {
             icons: "star",
             characters: "",
         });
-        await new Promise((resolve) => setTimeout(resolve, 200));
+        // lucide loads via a dynamic import; wait for it instead of sleeping.
+        await vi.waitFor(() =>
+            expect(
+                (
+                    el as unknown as { glyphPool: { kind: string }[] }
+                ).glyphPool.some((glyph) => glyph.kind === "icon"),
+            ).toBe(true),
+        );
         frame(el);
         expect(
             (el as unknown as { glyphPool: { kind: string }[] }).glyphPool.some(
