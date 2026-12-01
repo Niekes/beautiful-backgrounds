@@ -325,6 +325,8 @@ export const Feature = ({ index, title, icon, children }) => (
     padding: 32px;
     border-radius: 28px;
     overflow: hidden;
+    /* Tint lives here, not on ::after, so the distortion filter can't warp it. */
+    background: rgba(40, 40, 45, 0.45);
     box-shadow: 0 0 21px -8px rgba(255, 255, 255, 0.3);
     color: #fff;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
@@ -345,7 +347,6 @@ export const Feature = ({ index, title, icon, children }) => (
 
   .sb-hero-text::after {
     z-index: -1;
-    background: rgba(40, 40, 45, 0.45);
     backdrop-filter: blur(10px) grayscale(0.5);
     filter: url(#glass-distortion);
   }
