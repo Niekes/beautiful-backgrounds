@@ -17,15 +17,9 @@ import {
     BbSmokeRing,
     BbStarTrail,
 } from "../index";
-import { frame, mount, nextFrame, unmountAll } from "./mount";
+import { frame, hasIconGlyph, mount, nextFrame, unmountAll } from "./mount";
 
 /** Whether anything but the background was drawn into the canvas. */
-function hasIconGlyph(el: object): boolean {
-    return (el as { glyphPool: { kind: string }[] }).glyphPool.some(
-        (glyph) => glyph.kind === "icon",
-    );
-}
-
 function drewSomething(el: { ctx: CanvasRenderingContext2D }): boolean {
     const { width, height } = el.ctx.canvas;
     const data = el.ctx.getImageData(0, 0, width, height).data;
@@ -393,6 +387,20 @@ describe("bb-digital-rain", () => {
         frame(el);
 
         expect(stroke).toHaveBeenCalled();
+    });
+
+    it("stops raining icons when they are removed", async () => {
+        const el = await mount<BbDigitalRain>("bb-digital-rain", {
+            icons: "star",
+        });
+        await vi.waitFor(() => expect(hasIconGlyph(el)).toBe(true), {
+            timeout: 5000,
+        });
+
+        // Frameworks remove the attribute when a bound value goes away.
+        el.removeAttribute("icons");
+        await el.updateComplete;
+        expect(hasIconGlyph(el)).toBe(false);
     });
 
     it("rains a 0 when it has no characters and no icons", async () => {

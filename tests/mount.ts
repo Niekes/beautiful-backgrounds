@@ -35,6 +35,13 @@ export function frame(
     (el as unknown as { loop(deltaTime: number): void }).loop(deltaTime);
 }
 
+/** Whether a background has an icon among the glyphs it picks from. */
+export function hasIconGlyph(el: object): boolean {
+    return (el as { glyphPool: { kind: string }[] }).glyphPool.some(
+        (glyph) => glyph.kind === "icon",
+    );
+}
+
 /** Waits for the browser to paint the next animation frame. */
 export function nextFrame(): Promise<number> {
     return new Promise((resolve) => requestAnimationFrame(resolve));

@@ -18,7 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `<bb-digital-glitch>` and `<bb-digital-rain>`: `icons` draws
   [lucide](https://lucide.dev) icons among the characters, for example
   `icons="cloud-rain, droplet, zap"`. Install `lucide` next to the package to
-  use them; it is an optional peer dependency.
+  use them; it is an optional peer dependency, fetched only once `icons` is
+  set.
 - Each background can be imported on its own, as its tag without `bb-`:
   `import "beautiful-backgrounds/light-shafts"` registers only
   `<bb-light-shafts>`, about 9 KB gzipped instead of 23 KB for all.

@@ -47,9 +47,14 @@ export abstract class TextBackground extends BeautifulBackground {
     fontColors: string[] = [];
 
     private glyphPool: Glyph[] = [];
+    /**
+     * lucide, fetched only once icons ask for it, as it is far bigger than a
+     * background: undefined until then, null while loading or if missing.
+     */
     private lucide:
         | ({ icons?: Record<string, IconNode> } & Record<string, unknown>)
-        | null = null;
+        | null
+        | undefined = undefined;
 
     constructor() {
         super();
@@ -58,7 +63,6 @@ export abstract class TextBackground extends BeautifulBackground {
 
     protected initialize(): void {
         this.rebuildPool();
-        void this.loadLucide();
     }
 
     private async loadLucide(): Promise<void> {
@@ -92,7 +96,13 @@ export abstract class TextBackground extends BeautifulBackground {
         for (const char of this.characters) {
             pool.push({ kind: "text", char });
         }
-        if (this.lucide && this.icons.trim().length > 0) {
+        // A removed attribute leaves null, which means no icons.
+        const wantsIcons = (this.icons ?? "").trim().length > 0;
+        if (wantsIcons && this.lucide === undefined) {
+            this.lucide = null;
+            void this.loadLucide();
+        }
+        if (this.lucide && wantsIcons) {
             for (const name of this.icons.split(/[\s,]+/)) {
                 const node = this.resolveIcon(name);
                 if (node) pool.push({ kind: "icon", node });
