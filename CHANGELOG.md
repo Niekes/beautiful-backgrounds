@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-03
+
+Two new backgrounds, `<bb-digital-glitch>` and `<bb-fluid-morph>`, lucide
+icons for the digital ones, and every background importable on its own.
+
 ### Added
 
 - `<bb-digital-glitch>` (`BbDigitalGlitch`): a grid of characters that keep
