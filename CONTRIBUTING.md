@@ -43,8 +43,8 @@ code that no test can reach.
 
 | Path               | Zone         | What lives there                                      |
 | ------------------ | ------------ | ----------------------------------------------------- |
-| `index.ts`         | `public-api` | The public API. The only entry point of the package.  |
-| `src/components/*` | `components` | One background per module.                            |
+| `index.ts`         | `public-api` | The public API, and the entry point of the package.   |
+| `src/components/*` | `components` | One background per module, each an entry of its own.  |
 | `src/*`, `utils/*` | `core`       | The base classes, particles and helpers.              |
 | `src/stories/*`    | `stories`    | The Storybook stories, one file per background.       |
 | `tests/*`          | `tests`      | The test suite.                                       |
@@ -57,6 +57,8 @@ component never imports another one. fallow enforces this.
 
 1. Create `src/components/<name>.ts` with a class that extends
    `BeautifulBackground` and registers itself with `@customElement("bb-<name>")`.
+   The tag without `bb-` is also its import path,
+   `beautiful-backgrounds/<name>`, so it is public API from the first release.
 2. Export it from `index.ts`.
 3. Add `src/stories/<Name>.stories.ts`. Every story is a smoke test as well.
 4. Cover it in `tests/components.test.ts`.

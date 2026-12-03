@@ -1,6 +1,6 @@
 import { html } from "lit";
 import type { Meta, StoryObj } from "@storybook/web-components-vite";
-import "../components/startTrail";
+import "../components/starTrail";
 
 const meta: Meta = {
     title: "Backgrounds/Star Trail",
