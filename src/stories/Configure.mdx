@@ -65,13 +65,14 @@ export const choreographies = [
     // once, `play` on every frame, with `t` in seconds.
     {
         // Light Shafts in Sunset: the shafts slow down, stand still and drift
-        // back, while their colors sway by up to 30 degrees of hue.
+        // back, while their colors run once through the color wheel in 60
+        // seconds.
         tag: "bb-light-shafts",
         look: { bgAngle: 90 },
         play(el, t) {
             // Whole degrees, so the shafts are tinted anew only a few times a
             // second, not on every frame.
-            const hue = Math.round(30 * Math.sin(turn(t, 30)));
+            const hue = Math.round((t / 60) * 360) % 360;
             el.speed = 1.5 * Math.cos(turn(t, 20));
             el.shaftColors = [
                 hsl([25, 100, 55], hue),
@@ -81,10 +82,10 @@ export const choreographies = [
         },
     },
     {
-        // Fluid Morph in Aurora: every shape runs once through the color
-        // wheel in 90 seconds, and the background follows.
+        // Fluid Morph in Aurora on dark blue: every shape runs once through
+        // the color wheel in 90 seconds.
         tag: "bb-fluid-morph",
-        look: { speed: 0.7 },
+        look: { speed: 0.7, bgColors: ["#0a1530"] },
         play(el, t) {
             const shift = (t / 90) * 360;
             el.colors = [
@@ -96,26 +97,29 @@ export const choreographies = [
                 [164, 95, 43],
                 [195, 83, 38],
             ].map((color) => hsl(color, shift));
-            el.bgColors = [hsl([220, 60, 5], shift)];
         },
     },
     {
-        // Ambient Ribbon in Signature Flow: the ribbons turn, swell and wander
-        // through the reds and pinks.
+        // Ambient Ribbon in Midnight Aura: the ribbons turn, swell and wander
+        // from the blues through the violets to the pinks and back.
         tag: "bb-ambient-ribbon",
         look: {
-            ribbonCount: 20,
-            ribbonLineWidth: 0.3,
-            ribbonLineOpacity: 0.26,
+            ribbonCount: 40,
+            ribbonSaturationStart: 50,
+            ribbonSaturationEnd: 70,
+            ribbonLightnessStart: 40,
+            ribbonLightnessEnd: 50,
+            ribbonLineWidth: 0.1,
+            ribbonLineOpacity: 0.1,
             bgAngle: 90,
         },
         play(el, t) {
-            const hue = 345 + 40 * Math.sin(turn(t, 60));
+            const hue = 280 + 60 * Math.sin(turn(t, 60));
             el.ribbonRotation = 90 + 60 * Math.sin(turn(t, 40));
             el.ribbonAmplitude = 0.55 + 0.25 * Math.sin(turn(t, 17));
-            el.ribbonHueStart = hue - 15;
-            el.ribbonHueEnd = hue + 15;
-            el.bgColors = ["#000", hsl([hue, 74, 21])];
+            el.ribbonHueStart = hue - 40;
+            el.ribbonHueEnd = hue + 40;
+            el.bgColors = ["#000", hsl([hue, 100, 5])];
         },
     },
 ];
