@@ -92,7 +92,7 @@
     },
     "peerDependencies": {
         "lit": "^3.0.0",
-        "lucide": ">=1.0.0"
+        "lucide": "^1.0.0"
     },
     "peerDependenciesMeta": {
         "lucide": {

@@ -43,6 +43,12 @@ describe("bb-fluid-morph", () => {
         );
     });
 
+    it("is typed as itself when created by its tag", () => {
+        // Fails the typecheck, not the run, if the tag is not declared.
+        const el: BbFluidMorph = document.createElement("bb-fluid-morph");
+        expect(el).toBeInstanceOf(BbFluidMorph);
+    });
+
     it("draws its blobs in its colors", async () => {
         const el = await mount<BbFluidMorph>("bb-fluid-morph", {
             colors: "#ff0000,#0000ff",
