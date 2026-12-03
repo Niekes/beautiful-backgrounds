@@ -108,7 +108,10 @@ Or straight from a CDN, without a build step:
 ```html
 <script type="module" src="https://esm.sh/beautiful-backgrounds"></script>
 <!-- or only one background -->
-<script type="module" src="https://esm.sh/beautiful-backgrounds/light-shafts"></script>
+<script
+    type="module"
+    src="https://esm.sh/beautiful-backgrounds/light-shafts"
+></script>
 ```
 
 Then size an element like any other block, and set its attributes:
