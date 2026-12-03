@@ -1087,7 +1087,19 @@ describe("bb-light-shafts", () => {
         expect(Math.max(...farRight)).toBeGreaterThan(0);
     });
 
-    it("starts over with its new shaft amount and colors", async () => {
+    it("keeps its shafts where they are when its colors change", async () => {
+        const el = await lone(0.3);
+        for (let i = 0; i < 30; i++) frame(el);
+        const before = middle(redColumns(el));
+
+        // White keeps the red, so the same columns light up if it stays put.
+        el.shaftColors = ["#ffffff"];
+        frame(el, 0);
+        expect(allLight(el)[2]).toBeGreaterThan(0);
+        expect(middle(redColumns(el))).toBeCloseTo(before, 0);
+    });
+
+    it("starts over with its new shaft amount and shines in new colors", async () => {
         const el = await mount<BbLightShafts>("bb-light-shafts", {
             "shaft-colors": "#ff0000",
             "bg-colors": "#000",

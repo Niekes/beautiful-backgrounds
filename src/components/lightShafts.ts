@@ -31,6 +31,8 @@ const HEIGHT = [0.5, 0.9] as const;
 const LOWEST_TOP = 0.5;
 /** How far a shaft's light blurs to either side, in px. */
 const BLUR = 10;
+/** The room a shaft's sprite leaves for the blur on either side, in px. */
+const MARGIN = 2 * BLUR;
 /**
  * The height a shaft is drawn at once, before it is stretched to its own
  * height: its light only changes from top to bottom, and smoothly.
@@ -44,7 +46,13 @@ type Shaft = {
     height: number;
     /** How fast it drifts to the right, in px per second. */
     speed: number;
-    /** Its light, blurred, drawn once, at 1 px per CSS px like the canvas. */
+    /** How far away it is, from 0 (nearest) to 1, and which shade it shines in. */
+    depth: number;
+    shade: number;
+    /**
+     * Its light, blurred, at 1 px per CSS px like the canvas: drawn anew
+     * whenever the shaft colors change.
+     */
     sprite: HTMLCanvasElement;
 };
 
@@ -88,13 +96,12 @@ export class BbLightShafts extends BeautifulBackground {
     private shafts: Shaft[] = [];
     /** The tilted area the shafts drift in, big enough to cover the canvas. */
     private field = { width: 0, height: 0, angle: 0 };
-    /** The size, angle, amount and colors the shafts were made for. */
+    /** The size, angle and amount the shafts were made for. */
     private builtFor: string = "";
+    /** The colors the shafts shine in. */
+    private tintedFor: string = "";
 
     protected initialize(): void {
-        const colors =
-            this.shaftColors.length > 0 ? this.shaftColors : DEFAULT_COLORS;
-        const shades = gradient(colors, SHADES);
         const angle = ((this.shaftAngle || 0) * Math.PI) / 180;
         const cos = Math.abs(Math.cos(angle));
         const sin = Math.abs(Math.sin(angle));
@@ -104,14 +111,17 @@ export class BbLightShafts extends BeautifulBackground {
             angle,
         };
         this.shafts = Array.from({ length: this.shaftAmount }, () =>
-            this.shaft(shades[Math.floor(Math.random() * SHADES)]),
+            this.shaft(),
         );
-        this.builtFor = this.settings();
+        this.builtFor = this.layout();
+        this.tint();
     }
 
     protected loop(deltaTime: number): void {
-        // A new size, angle, amount or colors start the shafts over.
-        if (this.builtFor !== this.settings()) this.initialize();
+        // A new size, angle or amount start the shafts over; new colors only
+        // tint them anew, so the colors can glide while the shafts drift on.
+        if (this.builtFor !== this.layout()) this.initialize();
+        else if (this.tintedFor !== this.shaftColors.join(",")) this.tint();
 
         const ctx = this.ctx;
         const step = deltaTime * (this.speed || 0);
@@ -139,41 +149,53 @@ export class BbLightShafts extends BeautifulBackground {
         ctx.restore();
     }
 
-    private settings(): string {
-        const { width, height, shaftAngle, shaftAmount, shaftColors } = this;
-        return `${width} ${height} ${shaftAngle} ${shaftAmount} ${shaftColors.join(",")}`;
+    private layout(): string {
+        const { width, height, shaftAngle, shaftAmount } = this;
+        return `${width} ${height} ${shaftAngle} ${shaftAmount}`;
     }
 
-    /** A new shaft in `color`, somewhere on the field, at a random depth. */
-    private shaft(color: string): Shaft {
-        const depth = Math.random();
-        const width = byDepth(WIDTH, depth);
-        // Room for the blur on either side.
-        const margin = 2 * BLUR;
-        const sprite = document.createElement("canvas");
-        sprite.width = Math.ceil(width + 2 * margin);
-        sprite.height = SPRITE_HEIGHT;
+    /** Paints every shaft's light in its shade of the shaft colors. */
+    private tint(): void {
+        const colors =
+            this.shaftColors.length > 0 ? this.shaftColors : DEFAULT_COLORS;
+        const shades = gradient(colors, SHADES);
+        for (const shaft of this.shafts) paint(shaft, shades[shaft.shade]);
+        this.tintedFor = this.shaftColors.join(",");
+    }
 
-        const ctx = sprite.getContext("2d")!;
-        const [r, g, b] = toRgb(color);
-        const fade = ctx.createLinearGradient(0, 0, 0, SPRITE_HEIGHT);
-        for (const [at, opacity] of FADE) {
-            const alpha = opacity * byDepth(LIGHT, depth);
-            fade.addColorStop(at, `rgba(${r}, ${g}, ${b}, ${alpha})`);
-        }
-        ctx.fillStyle = fade;
-        ctx.shadowBlur = BLUR;
-        ctx.shadowColor = color;
-        ctx.fillRect(margin, 0, width, SPRITE_HEIGHT);
+    /** A new, unpainted shaft somewhere on the field, at a random depth. */
+    private shaft(): Shaft {
+        const depth = Math.random();
+        const sprite = document.createElement("canvas");
+        sprite.width = Math.ceil(byDepth(WIDTH, depth) + 2 * MARGIN);
+        sprite.height = SPRITE_HEIGHT;
 
         return {
             x: getRandomFloat(-sprite.width, this.field.width),
             y: getRandomFloat(0, LOWEST_TOP * this.field.height),
             height: this.field.height * getRandomFloat(...HEIGHT),
             speed: byDepth(SPEED, depth),
+            depth,
+            shade: Math.floor(Math.random() * SHADES),
             sprite,
         };
     }
+}
+
+/** Paints `shaft`'s light in `color` onto its sprite, over what was there. */
+function paint({ sprite, depth }: Shaft, color: string): void {
+    const ctx = sprite.getContext("2d")!;
+    const [r, g, b] = toRgb(color);
+    const fade = ctx.createLinearGradient(0, 0, 0, SPRITE_HEIGHT);
+    for (const [at, opacity] of FADE) {
+        const alpha = opacity * byDepth(LIGHT, depth);
+        fade.addColorStop(at, `rgba(${r}, ${g}, ${b}, ${alpha})`);
+    }
+    ctx.clearRect(0, 0, sprite.width, sprite.height);
+    ctx.fillStyle = fade;
+    ctx.shadowBlur = BLUR;
+    ctx.shadowColor = color;
+    ctx.fillRect(MARGIN, 0, byDepth(WIDTH, depth), SPRITE_HEIGHT);
 }
 
 /** Between the nearest and the farthest value, at `depth` from 0 to 1. */
