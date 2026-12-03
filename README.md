@@ -146,6 +146,18 @@ Each background fills its element, redraws at the new size when the window resiz
 | [Smoke Ring](https://bb.niekes.com/?path=/story/backgrounds-smoke-ring--nebula)                  | `<bb-smoke-ring>`     | A wavy ring of light giving off colored smoke that drifts outward and swirls         |
 | [Star Trail](https://bb.niekes.com/?path=/story/backgrounds-star-trail--neon-vortex)             | `<bb-star-trail>`     | Orbiting stars with fading trails                                                    |
 
+Digital Glitch and Digital Rain can draw [lucide](https://lucide.dev) icons
+among their characters. Install lucide next to the package, then name the
+icons; without lucide, they leave the icons out.
+
+```bash
+npm install lucide
+```
+
+```html
+<bb-digital-rain icons="cloud-rain, droplet, zap"></bb-digital-rain>
+```
+
 Glow Swirl and Drifting Orbs are based on [Swirl](https://tympanus.net/Development/AmbientCanvasBackgrounds/index2.html) and [Shift](https://tympanus.net/Development/AmbientCanvasBackgrounds/index3.html) from [Ambient Canvas Backgrounds](https://github.com/crnacura/AmbientCanvasBackgrounds) by Sean Free, published on Codrops.
 
 The source of each one lives in [`src/components`](src/components). To build your own, extend `BeautifulBackground` and implement its `loop()`.

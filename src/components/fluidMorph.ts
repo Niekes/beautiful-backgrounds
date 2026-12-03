@@ -170,3 +170,9 @@ export class BbFluidMorph extends BeautifulBackground {
         });
     }
 }
+
+declare global {
+    interface HTMLElementTagNameMap {
+        "bb-fluid-morph": BbFluidMorph;
+    }
+}

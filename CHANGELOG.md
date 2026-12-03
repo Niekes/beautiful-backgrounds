@@ -9,18 +9,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `<bb-fluid-morph>`: organic shapes morph smoothly between two silhouettes,
-  with `speed`, `variation`, `stagger` and `colors`. A negative `speed` plays
-  the morph backwards.
+- `<bb-digital-glitch>` (`BbDigitalGlitch`): a grid of characters that keep
+  flickering and swapping, with `characters`, `randomness`, `speed`,
+  `font-size` and its font colors.
+- `<bb-fluid-morph>` (`BbFluidMorph`): organic shapes morph smoothly between
+  two silhouettes, with `speed`, `variation`, `stagger` and `colors`.
+  Turning `speed` negative plays the morph back the way it came.
+- `<bb-digital-glitch>` and `<bb-digital-rain>`: `icons` draws
+  [lucide](https://lucide.dev) icons among the characters, for example
+  `icons="cloud-rain, droplet, zap"`. Install `lucide` next to the package to
+  use them; it is an optional peer dependency.
 - Each background can be imported on its own, as its tag without `bb-`:
   `import "beautiful-backgrounds/light-shafts"` registers only
   `<bb-light-shafts>`, about 9 KB gzipped instead of 23 KB for all.
 
 ### Changed
 
+- `<bb-light-shafts>`: new `shaft-colors` repaint the shafts where they are
+  instead of starting them over, so their colors can change smoothly at
+  runtime.
 - `build/bb.es.js` is no longer one self-contained file: it loads the
   backgrounds and shared chunks next to it in `build/`. If you copied it
   into your project, copy the whole `build/` folder instead.
+- The Storybook moved to [bb.niekes.com](https://bb.niekes.com/); the old
+  github.io links redirect there.
+
+### Fixed
+
+- After a hidden or throttled tab, a background no longer jumps ahead: each
+  frame now moves it on by at most 0.1 s. `<bb-neon-rails>` and
+  `<bb-star-trail>` particles no longer shoot past their rails or across the
+  canvas, and no longer all fade out and start over at once.
 
 ## [2.4.0] - 2026-11-23
 
