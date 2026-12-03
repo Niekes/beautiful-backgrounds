@@ -13,4 +13,4 @@ export { BbLiquidLines } from "./src/components/liquidLines";
 export { BbNeonRails } from "./src/components/neonRails";
 export { BbSilkWaves } from "./src/components/silkWaves";
 export { BbSmokeRing } from "./src/components/smokeRing";
-export { BbStarTrail } from "./src/components/startTrail";
+export { BbStarTrail } from "./src/components/starTrail";

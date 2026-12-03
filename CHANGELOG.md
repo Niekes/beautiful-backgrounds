@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `<bb-fluid-morph>`: organic shapes morph smoothly between two silhouettes,
   with `speed`, `variation`, `stagger` and `colors`. A negative `speed` plays
   the morph backwards.
+- Each background can be imported on its own, as its tag without `bb-`:
+  `import "beautiful-backgrounds/light-shafts"` registers only
+  `<bb-light-shafts>`, about 9 KB gzipped instead of 23 KB for all.
+
+### Changed
+
+- `build/bb.es.js` is no longer one self-contained file: it loads the
+  backgrounds and shared chunks next to it in `build/`. If you copied it
+  into your project, copy the whole `build/` folder instead.
 
 ## [2.4.0] - 2026-11-23
 
