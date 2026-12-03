@@ -2,6 +2,8 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 import Github from "./assets/github.svg";
 import Codepen from "./assets/codepen.svg";
+import "../components/ambientRibbon";
+import "../components/fluidMorph";
 import "../components/lightShafts";
 
 export const RightArrow = () => (
@@ -53,16 +55,116 @@ export const Feature = ({ index, title, icon, children }) => (
     </div>
 );
 
+export const turn = (t, seconds) => (2 * Math.PI * t) / seconds;
+
+export const hsl = ([h, s, l], shift = 0) => `hsl(${h + shift} ${s}% ${l}%)`;
+
+export const choreographies = [
+    // Choreographies for the hero: each keeps changing its background's
+    // attributes, so it glides from one setting to the next. `look` is set
+    // once, `play` on every frame, with `t` in seconds.
+    {
+        // Light Shafts in Sunset: the shafts slow down, stand still and drift
+        // back, while their colors run once through the color wheel in 60
+        // seconds.
+        tag: "bb-light-shafts",
+        look: { bgAngle: 90 },
+        play(el, t) {
+            // Whole degrees, so the shafts are tinted anew only a few times a
+            // second, not on every frame.
+            const hue = Math.round((t / 60) * 360) % 360;
+            el.speed = 1.5 * Math.cos(turn(t, 20));
+            el.shaftColors = [
+                hsl([25, 100, 55], hue),
+                hsl([340, 100, 62], hue),
+            ];
+            el.bgColors = ["#000", hsl([344, 56, 11], hue), "#000"];
+        },
+    },
+    {
+        // Fluid Morph in Aurora on dark blue: every shape runs once through
+        // the color wheel in 90 seconds.
+        tag: "bb-fluid-morph",
+        look: { speed: 0.7, bgColors: ["#122349"] },
+        play(el, t) {
+            const shift = (t / 90) * 360;
+            el.colors = [
+                [217, 100, 61],
+                [265, 83, 57],
+                [334, 100, 50],
+                [19, 97, 51],
+                [44, 100, 52],
+                [164, 95, 43],
+                [195, 83, 38],
+            ].map((color) => hsl(color, shift));
+        },
+    },
+    {
+        // Ambient Ribbon in Midnight Aura: the ribbons turn, swell and wander
+        // from the blues through the violets to the pinks and back.
+        tag: "bb-ambient-ribbon",
+        look: {
+            ribbonCount: 40,
+            ribbonSaturationStart: 50,
+            ribbonSaturationEnd: 70,
+            ribbonLightnessStart: 40,
+            ribbonLightnessEnd: 50,
+            ribbonLineWidth: 0.1,
+            ribbonLineOpacity: 0.1,
+            bgAngle: 90,
+        },
+        play(el, t) {
+            const hue = 280 + 60 * Math.sin(turn(t, 60));
+            el.ribbonRotation = 90 + 60 * Math.sin(turn(t, 40));
+            el.ribbonAmplitude = 0.55 + 0.25 * Math.sin(turn(t, 17));
+            el.ribbonHueStart = hue - 40;
+            el.ribbonHueEnd = hue + 40;
+            el.bgColors = ["#000", hsl([hue, 100, 5])];
+        },
+    },
+];
+
+export const hero = (() => {
+    // The first visit starts from a random one, every visit after shows the
+    // next. Without storage, or with a broken value in it, a random one.
+    let index = Math.floor(Math.random() * choreographies.length);
+    try {
+        const last = localStorage.getItem("bb-hero");
+        const next = (Number(last) + 1) % choreographies.length;
+        if (last !== null && Number.isInteger(next) && next >= 0) index = next;
+        localStorage.setItem("bb-hero", String(index));
+    } catch {
+        // Storage is blocked: keep the random one.
+    }
+    return choreographies[index];
+})();
+
+export const play = (el) => {
+    // Plays the hero's choreography on its background, unless motion is
+    // reduced: then it keeps the first frame's settings. React calls what it
+    // returns when the background goes away, or else calls this with null.
+    if (!el) return;
+    Object.assign(el, hero.look);
+    hero.play(el, 0);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = performance.now();
+    let frame = requestAnimationFrame(function step(now) {
+        hero.play(el, (now - start) / 1000);
+        frame = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(frame);
+};
+
+export const HeroBackground = () => {
+    const Background = hero.tag;
+    return <Background ref={play} style={{ position: "absolute", inset: 0 }} />;
+};
+
 <Meta title="Beautiful Backgrounds" />
 
 <div className="sb-container">
     <div className="sb-hero">
-        <bb-light-shafts
-            shaft-colors="#ff7a1a, #ff3d7f"
-            bg-colors="#000, #2a0c14, #000"
-            bg-angle="90"
-            trail-opacity="1"
-        ></bb-light-shafts>
+        <HeroBackground />
         <svg width="0" height="0" style={{ position: "absolute" }}>
             <filter id="glass-distortion">
                 <feTurbulence
@@ -126,7 +228,7 @@ export const Feature = ({ index, title, icon, children }) => (
                 </>
             }
         >
-            13 backgrounds and close to 100 attributes: colors, speed, density,
+            15 backgrounds and close to 100 attributes: colors, speed, density,
             size, angle, trails and more. Set them as plain HTML attributes, or
             change them at runtime and watch the background follow.
         </Feature>
@@ -310,11 +412,6 @@ export const Feature = ({ index, title, icon, children }) => (
     display: flex;
     justify-content: center;
     align-items: center;
-  }
-
-  .sb-hero bb-light-shafts {
-    position: absolute;
-    inset: 0;
   }
 
   /* Liquid glass card: inner highlight, then a blurred, distorted backdrop. */

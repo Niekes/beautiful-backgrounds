@@ -19,6 +19,11 @@ A named set of attribute values for one **Background**, shown with live
 controls in the Storybook.
 _Avoid_: preset, variant, theme
 
+**Choreography**:
+A script outside a **Background** that keeps changing its attributes, so it
+glides from one setting to the next instead of keeping one.
+_Avoid_: animation, tween, preset
+
 **Glyph**:
 One character or icon that Digital Rain or Digital Glitch draws.
 _Avoid_: symbol, char, sign
