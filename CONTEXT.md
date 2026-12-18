@@ -111,7 +111,9 @@ so nearby orbs match and the colors slowly shift over time.
 _Avoid_: circle, blob, bubble
 
 **Star**:
-A small light that circles the middle of a star trail, fades in and out
-over its life and draws a short streak that fades with the **Trail**. When
-the background changes size, its circle moves with the middle.
+A small light that circles the middle of a star trail, drifts away from it
+or towards it, or both, fades in and out over its life and draws a short
+streak that fades with the **Trail**. With a speed-up it moves faster the
+farther it is from the middle. When the background changes size, its path
+moves with the middle.
 _Avoid_: particle, dot

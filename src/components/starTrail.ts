@@ -11,6 +11,9 @@ export class BbStarTrail extends ParticleBackground {
     @property({ type: Number, attribute: "particle-force" })
     particleForce: number = 0;
 
+    @property({ type: Number, attribute: "particle-acceleration" })
+    particleAcceleration: number = 0;
+
     @property({ type: Number, attribute: "particle-radius-min" })
     particleRadiusMin: number = 1;
 
@@ -47,7 +50,12 @@ export class BbStarTrail extends ParticleBackground {
         const radius =
             Math.sqrt(Math.random()) * radiusRange + this.particleRadiusMin;
 
-        return { angle, radius, force: this.particleForce };
+        return {
+            angle,
+            radius,
+            force: this.particleForce,
+            acceleration: this.particleAcceleration,
+        };
     }
 }
 
