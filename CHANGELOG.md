@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-18
+
+Star Trail stars can speed up as they fly outward, shown in a new Warp
+example.
+
 ### Added
 
 - `<bb-star-trail>`: `particle-acceleration` (default 0) speeds stars up
