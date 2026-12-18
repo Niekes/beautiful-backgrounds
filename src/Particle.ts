@@ -8,6 +8,7 @@ export default class Particle {
     private angle: number;
     private lifespan: number;
     private force: number;
+    private acceleration: number;
 
     private x: number;
     private y: number;
@@ -28,6 +29,7 @@ export default class Particle {
         this.angle = options.angle;
         this.lifespan = options.lifespan;
         this.force = options.force ?? 1;
+        this.acceleration = options.acceleration ?? 0;
 
         this.gridSides = options.gridSides;
         this.gridSize = options.gridSize;
@@ -50,7 +52,8 @@ export default class Particle {
             this.centerY = centerY;
         }
         this.angle += this.speed * deltaTime;
-        this.radius += this.force * deltaTime;
+        this.radius +=
+            (this.force + this.acceleration * this.radius) * deltaTime;
 
         this.updatePosition(
             centerX + Math.cos(this.angle) * this.radius,
@@ -202,6 +205,8 @@ export interface ParticleOptions {
     angle: number;
     lifespan: number;
     force?: number;
+    /** Extra outward speed per pixel of distance from the center. */
+    acceleration?: number;
     gridSides: number;
     gridSize: number;
     gridAngle: number;

@@ -8,7 +8,7 @@ import { getRandomFloat } from "./utils/number";
 /** Where a new particle starts and how it is pushed. */
 export type ParticlePlacement = Pick<
     ParticleOptions,
-    "angle" | "radius" | "force" | "x" | "y"
+    "angle" | "radius" | "force" | "acceleration" | "x" | "y"
 >;
 
 /**

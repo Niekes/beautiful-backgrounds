@@ -25,6 +25,7 @@ const meta: Meta = {
             particle-lifespan-max=${args.particleLifespanMax}
             particle-amount=${args.particleAmount}
             particle-force=${args.particleForce}
+            particle-acceleration=${args.particleAcceleration}
             trail-opacity=${args.trailOpacity}
             clean-trail=${args.cleanTrail}
             particle-colors=${args.particleColors}
@@ -71,6 +72,9 @@ const meta: Meta = {
         particleForce: {
             control: { type: "range", min: -50, max: 50, step: 0.1 },
         },
+        particleAcceleration: {
+            control: { type: "range", min: 0, max: 5, step: 0.1 },
+        },
         bgColors: { control: "text" },
         bgAngle: { control: { type: "range", min: 0, max: 360, step: 1 } },
         trailOpacity: {
@@ -94,6 +98,7 @@ const meta: Meta = {
         particleSizeMax: 1.5,
         particleSpeedMin: 0.1,
         particleSpeedMax: 0.2,
+        particleAcceleration: 0,
         trailOpacity: 0.1,
         cleanTrail: true,
         particleColors: "",
@@ -118,6 +123,25 @@ export const NeonVortex: Story = {
         particleRadiusMin: 100,
         particleRadiusMax: 350,
         trailOpacity: 0.075,
+    },
+};
+
+export const Warp: Story = {
+    args: {
+        bgColors: "#000, #000",
+        particleColors: "#ffffff, #dfe8ff, #b8ccff",
+        particleAmount: 800,
+        particleSizeMin: 0.3,
+        particleSizeMax: 1.2,
+        particleSpeedMin: 0,
+        particleSpeedMax: 0,
+        particleForce: 1,
+        particleAcceleration: 2,
+        particleRadiusMin: 0,
+        particleRadiusMax: 300,
+        particleLifespanMin: 1500,
+        particleLifespanMax: 4000,
+        trailOpacity: 0.3,
     },
 };
 

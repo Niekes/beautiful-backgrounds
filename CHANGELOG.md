@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `<bb-star-trail>`: `particle-acceleration` (default 0) speeds stars up
+  outward the farther they are from the middle, and a new Warp example uses
+  it for a hyperspace starfield.
+
 ## [2.5.0] - 2026-12-03
 
 Two new backgrounds, `<bb-digital-glitch>` and `<bb-fluid-morph>`, lucide

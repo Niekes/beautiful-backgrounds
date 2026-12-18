@@ -101,6 +101,20 @@ describe("Particle", () => {
             expect(y2).toBeCloseTo(100);
         });
 
+        it("speeds up outwards the farther it is from the center", () => {
+            const particle = new Particle({
+                ...base,
+                radius: 10,
+                force: 1,
+                acceleration: 0.5,
+            });
+
+            particle.circularMove(0, 0, 1);
+            expect(segment(particle)[2]).toBeCloseTo(16);
+            particle.circularMove(0, 0, 1);
+            expect(segment(particle)[2]).toBeCloseTo(25);
+        });
+
         it("starts on a unit radius and drifts by 1 by default", () => {
             const particle = new Particle(base);
             particle.circularMove(0, 0, 1);
